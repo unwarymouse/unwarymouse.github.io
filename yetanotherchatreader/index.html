@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yet Another Chat Reader</title>
+<meta name="description" content="A Windows app that reads your Twitch and YouTube chat aloud while you stream.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../">All projects</a></p>
+  <header>
+    <img class="app-logo" src="logo.png" alt="" width="96" height="96">
+    <h1>Yet Another Chat Reader</h1>
+    <p>A Windows app that reads your <strong>Twitch</strong> and <strong>YouTube</strong> chat aloud while you stream. It can use local Piper voices, the voices built into Windows, or Microsoft Edge's online voices. Each chatter can get their own voice, and chat can play sound bites, add effects and start background music from inside a message.</p>
+    <a class="download" href="https://drive.google.com/file/d/1UOaCNqSQy45lTpeEZOKaa6NzGI1ZE2Xd/view?usp=drive_link">Download YetAnotherChatReader-win-x64.zip from Google Drive</a>
+  </header>
+
+  <img class="shot" src="chat-tab.png" alt="The Chat tab reading Twitch and YouTube chat" width="847" height="699">
+
+  <section>
+    <h2>Highlights</h2>
+    <ul>
+      <li><strong>Twitch and YouTube at the same time.</strong> Type a channel name and click Connect. You don't need to log in or get an API key.</li>
+      <li><strong>Three kinds of voice:</strong>
+        <ul>
+          <li><strong>Piper:</strong> local neural voices that run on your PC.</li>
+          <li><strong>SAPI5:</strong> the voices built into Windows.</li>
+          <li><strong>Microsoft Edge:</strong> about 300 online neural voices.</li>
+        </ul>
+      </li>
+      <li><strong>A voice per chatter.</strong> Give regulars their own voice, speed and volume. Chatters can also pick a voice themselves with <code>!setvoice</code>, limited to a list you choose.</li>
+      <li><strong>Inline tags:</strong> chatters can add tags to their messages:
+        <ul>
+          <li><code>*fart*</code> plays a sound bite.</li>
+          <li><code>*radio*</code> and <code>*echo*</code> add effects.</li>
+          <li><code>*pan:left*</code> moves the voice in stereo.</li>
+          <li><code>*pause:1.5*</code> adds a pause.</li>
+          <li><code>*music:sneak*</code> starts background music.</li>
+        </ul>
+      </li>
+      <li><strong>Chat filters:</strong>
+        <ul>
+          <li>Skips links, spam, repeated words, duplicate messages and emotes.</li>
+          <li>Filters swear words.</li>
+          <li>Has a blocked-word list and lets you replace words with others.</li>
+          <li>Can expand chat slang and numbers ("gg" &rarr; "good game", "1,000" &rarr; "one thousand").</li>
+        </ul>
+      </li>
+      <li><strong>Moderation aware.</strong> Messages deleted by a moderator are not read. An optional delay gives moderators time to act first.</li>
+      <li><strong>Intro stingers.</strong> Play a sound or a line like <em>"{nick} has entered the chat"</em> the first time a regular speaks each stream.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>A quick tour</h2>
+    <h3>TTS tab</h3>
+    <p>Pick a voice, type something and press <strong>Test</strong> to hear it. Inline tags work here too, so you can try them before chat does.</p>
+    <img class="shot" src="tts-tab.png" alt="The TTS tab" width="847" height="699" loading="lazy">
+    <h3>Chat tab</h3>
+    <p>Connect to a Twitch channel, a YouTube channel or both. The <strong>Connections</strong> button adds or removes each platform, so one you don't use stays off the screen. Every message shows in the log as it's read; YouTube lines are marked <code>[YT]</code>. Right-click a chatter to mute them, give them a voice or change how their name is spoken. <strong>Skip</strong> cuts off the current message, and you can also set a global hotkey for it. The screenshot near the top of this page shows this tab.</p>
+    <h3>Chat Settings</h3>
+    <p>Everything about how chat is read lives in <strong>Chat Settings</strong>.</p>
+    <ul>
+      <li><strong>Filters</strong> decide which messages get read at all.</li>
+      <li><strong>Custom voices</strong> give chatters their own voice, speed and volume.</li>
+      <li><strong>setVoice Pool</strong> is the list of voices chatters may choose with <code>!setvoice</code>, each under a short name.</li>
+      <li><strong>Replace name</strong> controls how a chatter's name is spoken, so <code>xX_Sn1per_Xx</code> is read as "Sniper".</li>
+      <li><strong>Soundbites</strong> map a name to an audio file. Several files under one name play in turn or at random, and aliases give a sound bite extra names.</li>
+      <li><strong>Music</strong> clips play quietly under the speech when a chatter writes <code>*music:name*</code>. You set how loud the music is.</li>
+      <li><strong>Inline Presets</strong> are shortcuts for tag combinations. For example, a preset can make <code>*preset:ghost*</code> the same as <code>*pitch:demon,hall,slow*</code>.</li>
+      <li><strong>Intro Stingers</strong> greet regulars the first time they talk each stream.</li>
+      <li><strong>Other</strong> has the reading delay, the moderation switches, text clean-up, limits on what tags can do, and the skip hotkey.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Getting started</h2>
+    <ol>
+      <li>Unzip the release and run <code>YetAnotherChatReader.exe</code>. It runs on Windows 10 or 11.</li>
+      <li>Choose a voice on the <strong>TTS</strong> tab and press <strong>Test</strong>.</li>
+      <li>On the <strong>Chat</strong> tab, enter your Twitch channel (click <strong>Connections</strong> to add YouTube), click <strong>Connect</strong>, and tick <strong>Enable TTS for chat</strong>.</li>
+      <li>Sound bites are ready to go: chatters can type <code>*farts*</code>, <code>*bark*</code>, <code>*meow*</code> and more, and start music with <code>*music:sneak*</code>. Add your own audio files to the <code>soundbites</code> or <code>music</code> folder and name them in <strong>Chat Settings</strong>.</li>
+    </ol>
+    <p>The app includes a Quick Start, a full Readme and an Inline Tags guide under <strong>Help</strong>.</p>
+  </section>
+</main>
+</body>
+</html>

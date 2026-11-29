@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piper voices</title>
+<meta name="description" content="Listen to custom Piper text-to-speech voices and download the models.">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .tools { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  input {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 14px;
+    border: 2px solid var(--wave);
+    border-radius: 6px;
+    background: var(--row);
+    color: inherit;
+    font: inherit;
+  }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 15rem) minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+    margin-bottom: 4px;
+    padding: 12px 16px;
+    background: var(--row);
+  }
+  li[hidden] { display: none; }
+  .play {
+    padding: 9px 0;
+    border: 2px solid var(--ink);
+    border-radius: 99px;
+    background: transparent;
+    color: var(--ink);
+    font: 600 1rem var(--display);
+    cursor: pointer;
+  }
+  .play:hover { background: var(--ink); color: var(--row); }
+  .playing .play { border-color: var(--live); background: var(--live); color: #fff; }
+  .play:disabled { border-style: dashed; border-color: var(--wave); color: var(--quiet); background: none; cursor: default; }
+  li h2 { margin: 0; font: 600 1.4rem/1.15 var(--display); }
+  .meta { margin: 2px 0 0; font-size: 0.78rem; color: var(--quiet); overflow-wrap: anywhere; }
+  .wave { display: block; width: 100%; height: 48px; cursor: pointer; }
+  .wave rect { fill: var(--wave); }
+  .wave rect.heard { fill: var(--live); }
+  .none { color: var(--quiet); font-size: 0.9rem; }
+
+
+  @media (max-width: 640px) {
+    li { grid-template-columns: 90px minmax(0, 1fr); gap: 10px 14px; }
+    .wave, .none { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="back"><a href="../">All projects</a></p>
+  <header>
+    <h1>Piper voices</h1>
+    <p>Custom text-to-speech voices for <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>. Play a sample here, then get the model zip from Google Drive.</p>
+    <div class="tools">
+      <a class="download" href="https://drive.google.com/drive/folders/1qO4h-YBi893r_6-oyNuQ4_pCuSczZd4w?usp=sharing">Download voices from Google Drive</a>
+      <input id="filter" type="search" placeholder="Find a voice" aria-label="Find a voice">
+    </div>
+  </header>
+
+  <ul id="voices"></ul>
+  <p id="empty" hidden>No voice matches that. Clear the search to see them all.</p>
+  <noscript><p>The sample players need JavaScript. The voices are still available from the Google Drive link above.</p></noscript>
+
+  <section>
+    <h2>Using a voice</h2>
+    <p>Unzip the voice and point Piper at its <code>.onnx</code> file, with the matching <code>.onnx.json</code> beside it. The speed shown on each voice is the length scale used for its sample: lower is faster.</p>
+    <pre><code>echo "Hello there." | piper --model en_US-arnold-medium.onnx --length_scale 0.88 --output_file hello.wav</code></pre>
+  </section>
+
+  <footer>
+    Unofficial, AI-generated voices made by a fan. They are not made, approved or endorsed by any person, performer, studio or publisher they resemble. Don't use them to impersonate anyone or to mislead.
+  </footer>
+</main>
+
+<script src="peaks.js"></script>
+<script>
+// One line per voice: [model name without "en_US-" and "-medium", display name, length scale of its sample or null]
+const VOICES = [
+  ["arnold", "Arnold", "0.88"],
+  ["bloodbornedoll", "Bloodborne Doll", "0.85"],
+  ["chatterbox_mw2betty", "MW2 Betty (Chatterbox)", "1.00"],
+  ["colonelcampbell", "Colonel Campbell", "0.78"],
+  ["dagothur_s", "Dagoth Ur", "1.00"],
+  ["data", "Data", "0.89"],
+  ["davidattenborough", "David Attenborough", "0.70"],
+  ["delacroix", "Delacroix", "0.86"],
+  ["dungeonnarrator", "Dungeon Narrator", "0.70"],
+  ["liquidsnake", "Liquid Snake", "0.70"],
+  ["maideninblack", "Maiden in Black", "0.86"],
+  ["maideninblack_dereverb", "Maiden in Black, de-reverbed", "0.86"],
+  ["militaryguy", "Military Guy", "0.87"],
+  ["morrowind_dunmer", "Morrowind Dunmer", "0.91"],
+  ["otacon", "Otacon", "0.91"],
+  ["picard", "Picard", "0.66"],
+  ["raby", "Raby", "0.70"],
+  ["ronperlman", "Ron Perlman", "0.74"],
+  ["sigourneyweaver", "Sigourney Weaver", "0.80"],
+  ["solidsnake", "Solid Snake", "0.80"],
+  ["texanguy", "Texan Guy", "0.83"],
+  ["trump", "Trump", "0.78"],
+];
+
+const list = document.getElementById("voices");
+const audio = new Audio();
+let current = null; // row whose sample is loaded
+
+function el(tag, props = {}) {
+  return Object.assign(document.createElement(tag), props);
+}
+
+function waveform(levels) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "wave");
+  svg.setAttribute("viewBox", `0 0 ${levels.length * 5} 100`);
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.setAttribute("aria-hidden", "true");
+  levels.forEach((level, i) => {
+    const bar = document.createElementNS(ns, "rect");
+    const height = Math.max(4, level);
+    for (const [k, v] of Object.entries({ x: i * 5, y: (100 - height) / 2, width: 3, height })) {
+      bar.setAttribute(k, v);
+    }
+    svg.append(bar);
+  });
+  return svg;
+}
+
+function paint(row, fraction) {
+  const bars = row.querySelectorAll("rect");
+  bars.forEach((bar, i) => bar.classList.toggle("heard", i < fraction * bars.length));
+}
+
+function setPlaying(row, playing) {
+  row.classList.toggle("playing", playing);
+  const button = row.querySelector(".play");
+  button.textContent = playing ? "Pause" : "Play";
+  button.setAttribute("aria-label", `${button.textContent} ${row.dataset.name}`);
+}
+
+function load(row) {
+  if (current === row) return;
+  if (current) {
+    setPlaying(current, false);
+    paint(current, 0);
+  }
+  current = row;
+  audio.src = row.dataset.src;
+}
+
+function fail(row) {
+  setPlaying(row, false);
+  row.querySelector(".meta").textContent = "This sample didn't load. Reload the page and try again.";
+}
+
+function play(row) {
+  load(row);
+  // AbortError only means another sample or a pause interrupted this one.
+  audio.play().catch(err => { if (err.name !== "AbortError") fail(row); });
+}
+
+for (const [id, name, scale] of VOICES) {
+  const model = `en_US-${id}-medium`;
+  const file = scale && `${model}_ls${scale}.wav`;
+  const row = el("li");
+  row.dataset.name = name;
+  row.dataset.search = `${name} ${model}`.toLowerCase();
+
+  const button = el("button", { type: "button", className: "play", textContent: file ? "Play" : "No sample" });
+  button.disabled = !file;
+  button.setAttribute("aria-label", file ? `Play ${name}` : `No sample for ${name} yet`);
+
+  const title = el("div");
+  title.append(
+    el("h2", { textContent: name }),
+    el("p", { className: "meta", textContent: scale ? `${model}, speed ${scale}` : model })
+  );
+  row.append(button, title);
+
+  if (file) {
+    row.dataset.src = `preview/${file}`;
+    const svg = waveform((window.PEAKS || {})[file] || Array(72).fill(30));
+    row.append(svg);
+    button.addEventListener("click", () => {
+      if (current === row && !audio.paused) audio.pause();
+      else play(row);
+    });
+    svg.addEventListener("click", event => {
+      const box = svg.getBoundingClientRect();
+      const fraction = (event.clientX - box.left) / box.width;
+      play(row);
+      const seek = () => { audio.currentTime = fraction * audio.duration; };
+      if (audio.readyState) seek();
+      else audio.addEventListener("loadedmetadata", () => { if (current === row) seek(); }, { once: true });
+    });
+  } else {
+    row.append(el("span", { className: "none", textContent: "Preview coming later" }));
+  }
+  list.append(row);
+}
+
+function tick() {
+  if (audio.paused || !current) return;
+  paint(current, audio.currentTime / audio.duration || 0);
+  requestAnimationFrame(tick);
+}
+
+// Media events arrive late; ignore ones left over from a previously loaded sample.
+audio.addEventListener("play", () => { setPlaying(current, true); tick(); });
+audio.addEventListener("pause", () => { if (audio.paused) setPlaying(current, false); });
+audio.addEventListener("ended", () => { setPlaying(current, false); paint(current, 0); });
+
+document.getElementById("filter").addEventListener("input", event => {
+  const query = event.target.value.trim().toLowerCase();
+  let shown = 0;
+  for (const row of list.children) {
+    row.hidden = !row.dataset.search.includes(query);
+    if (!row.hidden) shown++;
+  }
+  document.getElementById("empty").hidden = shown > 0;
+});
+</script>
+</body>
+</html>
