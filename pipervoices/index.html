@@ -30,6 +30,9 @@
     background: var(--row);
   }
   li[hidden] { display: none; }
+  li.linked { outline: 3px solid var(--live); outline-offset: -3px; }
+  li h2 a { color: inherit; text-decoration: none; }
+  li h2 a:hover { text-decoration: underline; }
   .play {
     padding: 9px 0;
     border: 2px solid var(--ink);
@@ -174,6 +177,7 @@ for (const [id, name, scale] of VOICES) {
   const model = `en_US-${id}-medium`;
   const file = scale && `${model}_ls${scale}.wav`;
   const row = el("li");
+  row.id = id; // shortcut: /pipervoices/#id
   row.dataset.name = name;
   row.dataset.search = `${name} ${model}`.toLowerCase();
 
@@ -182,8 +186,10 @@ for (const [id, name, scale] of VOICES) {
   button.setAttribute("aria-label", file ? `Play ${name}` : `No sample for ${name} yet`);
 
   const title = el("div");
+  const heading = el("h2");
+  heading.append(el("a", { href: `#${id}`, textContent: name }));
   title.append(
-    el("h2", { textContent: name }),
+    heading,
     el("p", { className: "meta", textContent: scale ? `${model}, speed ${scale}` : model })
   );
   row.append(button, title);
@@ -220,6 +226,25 @@ function tick() {
 audio.addEventListener("play", () => { setPlaying(current, true); tick(); });
 audio.addEventListener("pause", () => { if (audio.paused) setPlaying(current, false); });
 audio.addEventListener("ended", () => { setPlaying(current, false); paint(current, 0); });
+
+// Rows are built by script, so jump to the voice named in the address here.
+function showLinked() {
+  const id = location.hash.slice(1).toLowerCase();
+  let target = null;
+  for (const row of list.children) {
+    row.classList.toggle("linked", row.id === id);
+    if (row.id === id) target = row;
+  }
+  if (!target) return;
+  if (target.hidden) {
+    const filter = document.getElementById("filter");
+    filter.value = "";
+    filter.dispatchEvent(new Event("input"));
+  }
+  target.scrollIntoView({ block: "center" });
+}
+addEventListener("hashchange", showLinked);
+addEventListener("load", showLinked);
 
 document.getElementById("filter").addEventListener("input", event => {
   const query = event.target.value.trim().toLowerCase();
