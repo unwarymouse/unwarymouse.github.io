@@ -62,6 +62,7 @@ footer { margin-top: 40px; font-size: 0.85rem; color: var(--quiet); max-width: 7
     url(mainheaderbackground.webp) center / cover;
   color: #fff;
 }
+.site-logo { display: block; margin-bottom: 16px; }
 .hero div { max-width: 880px; margin: 0 auto; }
 .hero p { margin: 0; max-width: 56ch; color: #fff; }
 .projects { display: grid; gap: 12px; }
