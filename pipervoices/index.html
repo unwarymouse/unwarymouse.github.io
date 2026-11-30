@@ -5,13 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Piper voices</title>
 <meta name="description" content="Listen to custom Piper text-to-speech voices and download the models.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Piper voices">
+<meta property="og:description" content="Listen to custom Piper text-to-speech voices and download the models.">
+<meta property="og:url" content="https://unwarymouse.github.io/pipervoices/">
+<meta property="og:image" content="https://unwarymouse.github.io/preview-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../logo.svg">
 <link rel="stylesheet" href="../style.css">
 <style>
   .tools { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .search { position: sticky; top: 0; z-index: 1; padding: 10px 0; background: var(--paper); }
   input {
-    flex: 1;
-    min-width: 200px;
+    width: 100%;
     padding: 10px 14px;
     border: 2px solid var(--wave);
     border-radius: 6px;
@@ -44,7 +52,7 @@
     cursor: pointer;
   }
   .play:hover { background: var(--ink); color: var(--row); }
-  .playing .play { border-color: var(--live); background: var(--live); color: #fff; }
+  .playing .play { border-color: var(--live); background: var(--live); color: var(--paper); }
   .play:disabled { border-style: dashed; border-color: var(--wave); color: var(--quiet); background: none; cursor: default; }
   li h2 { margin: 0; font: 600 1.4rem/1.15 var(--display); }
   .meta { margin: 2px 0 0; font-size: 0.78rem; color: var(--quiet); overflow-wrap: anywhere; }
@@ -68,12 +76,16 @@
     <p>Custom text-to-speech voices for <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>. Play a sample here, then get the model zip from Google Drive.</p>
     <div class="tools">
       <a class="download" href="https://drive.google.com/drive/folders/1qO4h-YBi893r_6-oyNuQ4_pCuSczZd4w?usp=sharing">Download voices from Google Drive</a>
-      <input id="filter" type="search" placeholder="Find a voice" aria-label="Find a voice">
     </div>
   </header>
 
-  <ul id="voices"></ul>
-  <p id="empty" hidden>No voice matches that. Clear the search to see them all.</p>
+  <div>
+    <div class="search">
+        <input id="filter" type="search" placeholder="Find a voice" aria-label="Find a voice">
+    </div>
+    <ul id="voices"></ul>
+    <p id="empty" hidden>No voice matches that. Clear the search to see them all.</p>
+  </div>
   <noscript><p>The sample players need JavaScript. The voices are still available from the Google Drive link above.</p></noscript>
 
   <section>
@@ -88,33 +100,8 @@
 </main>
 
 <script src="peaks.js"></script>
+<script src="voices.js"></script>
 <script>
-// One line per voice: [model name without "en_US-" and "-medium", display name, length scale of its sample or null]
-const VOICES = [
-  ["arnold", "Arnold", "0.88"],
-  ["bloodbornedoll", "Bloodborne Doll", "0.85"],
-  ["chatterbox_mw2betty", "MW2 Betty (Chatterbox)", "1.00"],
-  ["colonelcampbell", "Colonel Campbell", "0.78"],
-  ["dagothur_s", "Dagoth Ur", "1.00"],
-  ["data", "Data", "0.89"],
-  ["davidattenborough", "David Attenborough", "0.70"],
-  ["delacroix", "Delacroix", "0.86"],
-  ["dungeonnarrator", "Dungeon Narrator", "0.70"],
-  ["liquidsnake", "Liquid Snake", "0.70"],
-  ["maideninblack", "Maiden in Black", "0.86"],
-  ["maideninblack_dereverb", "Maiden in Black, de-reverbed", "0.86"],
-  ["militaryguy", "Military Guy", "0.87"],
-  ["morrowind_dunmer", "Morrowind Dunmer", "0.91"],
-  ["otacon", "Otacon", "0.91"],
-  ["picard", "Picard", "0.66"],
-  ["raby", "Raby", "0.70"],
-  ["ronperlman", "Ron Perlman", "0.74"],
-  ["sigourneyweaver", "Sigourney Weaver", "0.80"],
-  ["solidsnake", "Solid Snake", "0.80"],
-  ["texanguy", "Texan Guy", "0.83"],
-  ["trump", "Trump", "0.78"],
-];
-
 const list = document.getElementById("voices");
 const audio = new Audio();
 let current = null; // row whose sample is loaded

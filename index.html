@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unwarymouse</title>
 <meta name="description" content="Text-to-speech projects: a Piper SAPI 5 voice for Windows, a stream chat reader and custom Piper voices.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="unwarymouse">
+<meta property="og:description" content="Text-to-speech projects: a Piper SAPI 5 voice for Windows, a stream chat reader and custom Piper voices.">
+<meta property="og:url" content="https://unwarymouse.github.io/">
+<meta property="og:image" content="https://unwarymouse.github.io/preview-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -18,31 +26,64 @@
 </header>
 <main>
   <nav class="projects" aria-label="Projects">
-    <a class="project" href="pipertts-sapi5-edition/">
+    <a class="project" href="pipertts-sapi5-edition/" style="--accent: #2f74d0">
       <img src="pipertts-sapi5-edition/logo.png" alt="" width="72" height="72">
       <div>
         <h2>Piper TTS for Windows (SAPI 5 edition)</h2>
         <p>A neural voice for screen readers, reading programs, games and anything else that uses Windows voices.</p>
       </div>
     </a>
-    <a class="project" href="yetanotherchatreader/">
+    <a class="project" href="yetanotherchatreader/" style="--accent: #a855f7">
       <img src="yetanotherchatreader/logo.png" alt="" width="72" height="72">
       <div>
         <h2>Yet Another Chat Reader</h2>
         <p>Reads your Twitch and YouTube chat aloud while you stream, with a voice per chatter.</p>
       </div>
     </a>
-    <a class="project" href="pipervoices/">
+    <div class="project">
       <svg viewBox="0 0 72 72" aria-hidden="true">
         <rect width="72" height="72" rx="12" fill="#10261f"/>
         <path d="M16 30v12M26 22v28M36 14v44M46 24v24M56 31v10" stroke="#dfe8e4" stroke-width="5" stroke-linecap="round"/>
       </svg>
       <div>
-        <h2>Piper voices</h2>
+        <h2><a href="pipervoices/">Piper voices</a></h2>
         <p>Custom Piper voice models. Play the samples and download the ones you like.</p>
+        <div class="sampler" hidden>
+          <button type="button">Hear a random voice</button>
+          <span aria-live="polite"></span>
+        </div>
       </div>
-    </a>
+    </div>
   </nav>
 </main>
+<script src="pipervoices/voices.js"></script>
+<script>
+const sampler = document.querySelector(".sampler");
+const button = sampler.querySelector("button");
+const status = sampler.querySelector("span");
+const audio = new Audio();
+const samples = VOICES.filter(voice => voice[2]);
+let last;
+sampler.hidden = false;
+
+function idle() { button.textContent = "Hear a random voice"; }
+
+button.addEventListener("click", () => {
+  if (!audio.paused) { audio.pause(); return; }
+  const others = samples.filter(voice => voice !== last);
+  last = others[Math.floor(Math.random() * others.length)];
+  const [id, name, scale] = last;
+  status.replaceChildren(Object.assign(document.createElement("a"), { href: `pipervoices/#${id}`, textContent: name }));
+  audio.src = `pipervoices/preview/en_US-${id}-medium_ls${scale}.wav`;
+  button.textContent = "Stop";
+  audio.play().catch(err => {
+    if (err.name === "AbortError") return;
+    status.textContent = "That sample didn't load. Try again.";
+    idle();
+  });
+});
+audio.addEventListener("pause", idle);
+audio.addEventListener("ended", idle);
+</script>
 </body>
 </html>
