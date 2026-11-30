@@ -82,6 +82,17 @@ header .file-info { margin: 8px 0 24px; font-size: 0.85rem; }
   box-shadow: var(--shadow);
 }
 
+.zoom { display: block; width: fit-content; max-width: 100%; cursor: zoom-in; }
+.viewer { max-width: 96vw; max-height: 94vh; padding: 0; border: 1px solid var(--wave); border-radius: 10px; background: var(--paper); overflow: auto; cursor: zoom-out; }
+.viewer::backdrop { background: rgb(0 0 0 / 0.8); }
+.viewer img { display: block; max-width: none; }
+.viewer form { position: sticky; top: 0; left: 0; height: 0; text-align: right; }
+.viewer button { margin: 8px; padding: 6px 14px; border: 1px solid #10261f; border-radius: 99px; background: #e3ede9; color: #10261f; font: 600 0.9rem var(--display); cursor: pointer; }
+
+/* Page not found */
+.lost { text-align: center; }
+.lost p { margin: 0 0 20px; }
+
 /* Front page */
 .hero {
   padding: 96px 20px 40px;

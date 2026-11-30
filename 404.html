@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found - unwarymouse</title>
+<script>
+// The voice samples used to live at /preview/; send old links to their new home.
+if (location.pathname.startsWith("/preview/")) location.replace("/pipervoices" + location.pathname);
+</script>
+<!-- Paths start with "/" because this page is served for missing addresses at any depth. -->
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="lost">
+  <img src="/logo.svg" alt="" width="128" height="128">
+  <h1>Page not found</h1>
+  <p>This mouse looked everywhere. The page may have moved or the address may be mistyped.</p>
+  <p><a class="download" href="/">Go to the front page</a></p>
+  <p><a href="/pipervoices/">Piper voices</a> &middot; <a href="/pipertts-sapi5-edition/">Piper TTS (SAPI 5)</a> &middot; <a href="/yetanotherchatreader/">Yet Another Chat Reader</a></p>
+</main>
+</body>
+</html>

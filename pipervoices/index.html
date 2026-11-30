@@ -60,6 +60,7 @@
   .wave rect { fill: var(--wave); }
   .wave rect.heard { fill: var(--live); }
   .none { color: var(--quiet); font-size: 0.9rem; }
+  .get { display: inline-block; margin-top: 2px; font-size: 0.85rem; }
   .uses { list-style: disc; padding-left: 20px; }
   .uses li { display: list-item; padding: 0; background: none; }
 
@@ -75,9 +76,9 @@
   <p class="back"><a href="../">All projects</a></p>
   <header>
     <h1>Piper voices</h1>
-    <p>Custom text-to-speech voices for <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>. Play a sample here, then get the model zip from Google Drive.</p>
+    <p>Custom text-to-speech voices for <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>. Play a sample here, then download its model zip.</p>
     <div class="tools">
-      <a class="download" href="https://drive.google.com/drive/folders/1qO4h-YBi893r_6-oyNuQ4_pCuSczZd4w?usp=sharing">Download voices from Google Drive</a>
+      <a class="download" href="https://drive.google.com/drive/folders/1qO4h-YBi893r_6-oyNuQ4_pCuSczZd4w?usp=sharing">All voices on Google Drive</a>
     </div>
   </header>
 
@@ -88,7 +89,7 @@
     <ul id="voices"></ul>
     <p id="empty" hidden>No voice matches that. Clear the search to see them all.</p>
   </div>
-  <noscript><p>The sample players need JavaScript. The voices are still available from the Google Drive link above.</p></noscript>
+  <noscript><p>The sample players need JavaScript. The voices are still available from the Google Drive folder linked above.</p></noscript>
 
   <section>
     <h2>Using a voice</h2>
@@ -168,7 +169,7 @@ function play(row) {
   audio.play().catch(err => { if (err.name !== "AbortError") fail(row); });
 }
 
-for (const [id, name, scale] of VOICES) {
+for (const [id, name, scale, zip] of VOICES) {
   const model = `en_US-${id}-medium`;
   const file = scale && `${model}_ls${scale}.wav`;
   const row = el("li");
@@ -187,6 +188,11 @@ for (const [id, name, scale] of VOICES) {
     heading,
     el("p", { className: "meta", textContent: scale ? `${model}, speed ${scale}` : model })
   );
+  if (zip) {
+    const get = el("a", { className: "get", href: `https://drive.google.com/uc?export=download&id=${zip}`, textContent: "Download zip" });
+    get.setAttribute("aria-label", `Download zip for ${name}`);
+    title.append(get);
+  }
   row.append(button, title);
 
   if (file) {
