@@ -93,8 +93,8 @@
 
   <section>
     <h2>Using a voice</h2>
-    <p>Unzip the voice and point Piper at its <code>.onnx</code> file, with the matching <code>.onnx.json</code> beside it. High-quality voices sound a little clearer but are larger and slower to run. Add <code>--length_scale</code> to change the speed: below 1 is faster, above 1 slower.</p>
-    <pre><code>echo "Hello there." | piper --model en_US-arnold-medium.onnx --length_scale 0.9 --output_file hello.wav</code></pre>
+    <p>Unzip the voice and point Piper at its <code>.onnx</code> file, with the matching <code>.onnx.json</code> beside it. High-quality voices sound a little clearer but are larger and slower to run. Each <code>.onnx.json</code> already holds the speed and noise settings tuned for that voice. To override the speed, add <code>--length_scale</code>: below 1 is faster, above 1 slower.</p>
+    <pre><code>echo "Hello there." | piper --model en_US-arnold-medium.onnx --output_file hello.wav</code></pre>
     <p>No command line needed with these apps:</p>
     <ul class="uses">
       <li><a href="../pipertts-sapi5-edition/">Piper TTS for Windows (SAPI 5 edition)</a>: add a voice from its zip, then use it in screen readers, reading programs and games.</li>
