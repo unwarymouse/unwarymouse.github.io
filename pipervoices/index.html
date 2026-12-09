@@ -93,8 +93,8 @@
 
   <section>
     <h2>Using a voice</h2>
-    <p>Unzip the voice and point Piper at its <code>.onnx</code> file, with the matching <code>.onnx.json</code> beside it. The speed shown on each voice is the length scale used for its sample: lower is faster.</p>
-    <pre><code>echo "Hello there." | piper --model en_US-arnold-medium.onnx --length_scale 0.88 --output_file hello.wav</code></pre>
+    <p>Unzip the voice and point Piper at its <code>.onnx</code> file, with the matching <code>.onnx.json</code> beside it. High-quality voices sound a little clearer but are larger and slower to run. Add <code>--length_scale</code> to change the speed: below 1 is faster, above 1 slower.</p>
+    <pre><code>echo "Hello there." | piper --model en_US-arnold-medium.onnx --length_scale 0.9 --output_file hello.wav</code></pre>
     <p>No command line needed with these apps:</p>
     <ul class="uses">
       <li><a href="../pipertts-sapi5-edition/">Piper TTS for Windows (SAPI 5 edition)</a>: add a voice from its zip, then use it in screen readers, reading programs and games.</li>
@@ -169,9 +169,9 @@ function play(row) {
   audio.play().catch(err => { if (err.name !== "AbortError") fail(row); });
 }
 
-for (const [id, name, scale, zip] of VOICES) {
-  const model = `en_US-${id}-medium`;
-  const file = scale && `${model}_ls${scale}.wav`;
+for (const [id, name, quality, zip] of VOICES) {
+  const model = `en_US-${id}-${quality}`;
+  const file = `${model}.wav`;
   const row = el("li");
   row.id = id; // shortcut: /pipervoices/#id
   row.dataset.name = name;
@@ -186,7 +186,7 @@ for (const [id, name, scale, zip] of VOICES) {
   heading.append(el("a", { href: `#${id}`, textContent: name }));
   title.append(
     heading,
-    el("p", { className: "meta", textContent: scale ? `${model}, speed ${scale}` : model })
+    el("p", { className: "meta", textContent: model })
   );
   if (zip) {
     const get = el("a", { className: "get", href: `https://drive.google.com/uc?export=download&id=${zip}`, textContent: "Download zip" });

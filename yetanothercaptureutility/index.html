@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yet Another Capture Utility</title>
+<meta name="description" content="A low-latency Windows viewer for capture cards, with frame generation and scaling filters, for playing consoles through a PC monitor.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yet Another Capture Utility">
+<meta property="og:description" content="A low-latency Windows viewer for capture cards, with frame generation and scaling filters, for playing consoles through a PC monitor.">
+<meta property="og:url" content="https://unwarymouse.github.io/yetanothercaptureutility/">
+<meta property="og:image" content="https://unwarymouse.github.io/preview-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../">All projects</a></p>
+  <header>
+    <div class="app-title">
+      <img src="logo.png" alt="" width="72" height="72">
+      <h1>Yet Another Capture Utility</h1>
+    </div>
+    <p>A low-latency viewer for capture cards on Windows, for playing consoles and other devices through a PC monitor. It runs on the OBS Studio engine (libobs) and adds frame generation, scaling filters and other features inspired by Lossless Scaling, all in one keyboard-friendly window. It is free software under the GNU GPL, version 2 or later.</p>
+    <a class="download" href="https://github.com/unwarymouse/YetAnotherCaptureUtility">Get it on GitHub</a>
+    <p class="file-info">Windows 10 or 11, 64-bit &middot; Direct3D 11 graphics card</p>
+  </header>
+
+  <a class="zoom" href="yacu-main-window.png" title="Show full size"><img class="shot" src="yacu-main-window.png" alt="YACU showing a MiSTer FPGA through an AVerMedia GC573 at 60 fps, with the status bar showing the frame rate, frame generation, renderer, delay and dropped frames" width="962" height="660"></a>
+
+  <section>
+    <h2>Features</h2>
+    <ul>
+      <li><strong>Capture:</strong> any capture card that works in OBS Studio, as well as window, display and game capture. Sound plays through the output device you pick, with volume, mute and a sync offset.</li>
+      <li><strong>Frame generation:</strong> Video &gt; Frame Generation offers Auto (x2), Always x2, fixed x3 and x4, and Adaptive (to a target frame rate). It uses the program's own generator or AMD's frame rate conversion, with Flow Scale and Performance Mode settings. A Driver mode is available for AMD Fluid Motion Frames.</li>
+      <li><strong>Scaling filters:</strong> Bilinear, Nearest, Integer, Sharp Bilinear, Lanczos, Bilinear + CAS, AMD FSR 1, NVIDIA Image Scaling, Snapdragon GSR, Anime4K and xBR, with adjustable sharpness and scale factor.</li>
+      <li><strong>Video and audio filters:</strong> OBS's own filters, VST 2 and VST 3 plugins, ReShade <code>.fx</code> effects, and third-party OBS plugins (from <code>%ProgramData%\obs-studio\plugins</code> or an installed OBS Studio).</li>
+      <li><strong>Deinterlacing</strong> for interlaced sources such as composite and S-Video cards.</li>
+      <li><strong>Display:</strong> Direct3D 11, 12 or 10 renderer, VSync, frame rate limit, crop, keep aspect ratio, zoom, fullscreen, always on top, preferred display and preferred GPU.</li>
+      <li><strong>Recording:</strong> MKV, MP4 or hybrid MP4, with x264, AMD, NVIDIA or Intel encoders. Simple and Advanced settings are available.</li>
+      <li><strong>Screenshots:</strong> raw (as captured), processed (as shown on screen), or both.</li>
+      <li><strong>Profiles</strong>, a sync test, a preview window, and an advanced status bar showing latency, jitter, frame rates and filter timing.</li>
+      <li><strong>Accessibility:</strong> every function is reachable from the keyboard and has an accessible name for screen readers. The program has dark and light themes, and follows Windows high contrast mode.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Requirements</h2>
+    <ul>
+      <li>Windows 10 or 11, 64-bit.</li>
+      <li>The <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft Visual C++ Redistributable</a> (x64, latest). Most PCs already have it; without it Windows reports that <code>VCRUNTIME140.dll</code> was not found.</li>
+      <li>A graphics card with Direct3D 11. AMD frame rate conversion and the Fluid Motion Frames mode need an AMD Radeon card.</li>
+      <li>A capture card that works in OBS Studio, for the capture-card features.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Getting started</h2>
+    <ol>
+      <li>Download the zip from the project's <a href="https://github.com/unwarymouse/YetAnotherCaptureUtility/releases">Releases</a> page and unzip it anywhere.</li>
+      <li>Start <code>bin\64bit\yavcu.exe</code>.</li>
+      <li>Choose your card with <strong>File &gt; Capture Source</strong> (Ctrl+D).</li>
+    </ol>
+    <p>Settings are saved in <code>yavcu.ini</code> next to <code>yavcu.exe</code>, or in <code>%APPDATA%\YetAnotherVideoCaptureUtility</code> when that folder can't be written (for example under Program Files). The log is in the same <code>%APPDATA%</code> folder (<strong>Help &gt; Open Log Folder</strong>). The program file and that folder keep the project's first name, Yet Another Video Capture Utility (YAVCU), so settings from earlier versions still work.</p>
+  </section>
+
+  <section>
+    <h2>For the lowest delay</h2>
+    <p>Programs that tint, dim or draw over the whole screen, such as the eye-care utility CareUEyes, add a slight delay. While one runs, Windows has to compose every frame instead of sending the picture straight to the screen, which costs about one monitor refresh (17 ms at 60 Hz). Close them while you play. On the developer's PC (GC573, 1080p60, 60 Hz monitor), the time from the capture card to the screen was 45 ms with CareUEyes running and 25 to 27 ms without it, in a window and in fullscreen alike.</p>
+  </section>
+
+  <section>
+    <h2>Source code</h2>
+    <p>Build instructions, the licence and third-party notices are in the <a href="https://github.com/unwarymouse/YetAnotherCaptureUtility">GitHub repository</a>.</p>
+  </section>
+</main>
+<script src="../zoom.js"></script>
+</body>
+</html>
