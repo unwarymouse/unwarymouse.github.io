@@ -56,6 +56,13 @@ licence, then press **Download**:
 
 ![The Get more voices window](get-more-voices.png)
 
+**Medium or high quality?** A high-quality voice needs about five times
+the processing of a medium one and about 40–80 MB more memory. On a
+16-core Ryzen 9 9950X3D, with the same speaker in both qualities, a
+short sentence started speaking after about 0.08 s on medium and 0.4 s
+on high; the longest sentence after 0.25 s and 1.3 s. For a screen
+reader, medium feels more responsive; on a slower PC the gap grows.
+
 ### Speech text tab
 
 The rules that change what the voice says. Each one can be switched
