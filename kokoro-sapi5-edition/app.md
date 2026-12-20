@@ -167,7 +167,8 @@ computer will show longer times.
    click Finish. Press **Speak** to hear the voice.
 4. Choose **Kokoro TTS** in your screen reader or reading program.
 5. For another voice, select it on the Voice tab, press **Use selected
-   voice**, then OK.
+   voice**, then OK. More voices to add, such as Dagoth Ur and Deckard
+   Cain, are on the [Kokoro voices](../kokorovoices/) page.
 
 ## Good to know
 
