@@ -167,7 +167,7 @@ function play(row) {
   audio.play().catch(err => { if (err.name !== "AbortError") fail(row); });
 }
 
-for (const [id, name, model, file, zip] of VOICES) {
+for (const [id, name, model, file, zip] of KOKORO_VOICES) {
   const row = el("li");
   row.id = id; // shortcut: /kokorovoices/#id
   row.dataset.name = name;

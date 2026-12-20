@@ -48,7 +48,7 @@
       <div>
         <h2><a href="pipervoices/">Piper voices</a></h2>
         <p>Custom Piper voice models. Play the samples and download the ones you like.</p>
-        <div class="sampler" hidden>
+        <div class="sampler" data-folder="pipervoices" hidden>
           <button type="button">Hear a random voice</button>
           <span aria-live="polite"></span>
         </div>
@@ -62,6 +62,10 @@
       <div>
         <h2><a href="kokorovoices/">Kokoro voices</a></h2>
         <p>Custom voices for Kokoro TTS. Play the samples and download the ones you like.</p>
+        <div class="sampler" data-folder="kokorovoices" hidden>
+          <button type="button">Hear a random voice</button>
+          <span aria-live="polite"></span>
+        </div>
       </div>
     </div>
     <a class="project" href="yetanotherchatreader/" style="--accent: #a855f7">
@@ -88,33 +92,45 @@
   </nav>
 </main>
 <script src="pipervoices/voices.js"></script>
+<script src="kokorovoices/voices.js"></script>
 <script>
-const sampler = document.querySelector(".sampler");
-const button = sampler.querySelector("button");
-const status = sampler.querySelector("span");
 const audio = new Audio();
-const samples = VOICES;
-let last;
-sampler.hidden = false;
+let active = null; // sampler whose sample is loaded
 
-function idle() { button.textContent = "Hear a random voice"; }
+// Each entry: [page anchor, display name, sample URL]
+const sources = {
+  pipervoices: VOICES.map(([id, name, quality]) => [id, name, `pipervoices/preview/en_US-${id}-${quality}.wav`]),
+  kokorovoices: KOKORO_VOICES.map(([id, name, , file]) => [id, name, `kokorovoices/preview/${file}`])
+};
 
-button.addEventListener("click", () => {
-  if (!audio.paused) { audio.pause(); return; }
-  const others = samples.filter(voice => voice !== last);
-  last = others[Math.floor(Math.random() * others.length)];
-  const [id, name, quality] = last;
-  status.replaceChildren(Object.assign(document.createElement("a"), { href: `pipervoices/#${id}`, textContent: name }));
-  audio.src = `pipervoices/preview/en_US-${id}-${quality}.wav`;
-  button.textContent = "Stop";
-  audio.play().catch(err => {
-    if (err.name === "AbortError") return;
-    status.textContent = "That sample didn't load. Try again.";
-    idle();
+for (const sampler of document.querySelectorAll(".sampler")) {
+  const folder = sampler.dataset.folder;
+  const button = sampler.querySelector("button");
+  const status = sampler.querySelector("span");
+  const samples = sources[folder];
+  let last;
+  sampler.hidden = false;
+  sampler.idle = () => { button.textContent = "Hear a random voice"; };
+
+  button.addEventListener("click", () => {
+    if (active === sampler && !audio.paused) { audio.pause(); return; }
+    if (active && active !== sampler) active.idle();
+    active = sampler;
+    const others = samples.filter(voice => voice !== last);
+    last = others[Math.floor(Math.random() * others.length)];
+    const [id, name, src] = last;
+    status.replaceChildren(Object.assign(document.createElement("a"), { href: `${folder}/#${id}`, textContent: name }));
+    audio.src = src;
+    button.textContent = "Stop";
+    audio.play().catch(err => {
+      if (err.name === "AbortError") return;
+      status.textContent = "That sample didn't load. Try again.";
+      sampler.idle();
+    });
   });
-});
-audio.addEventListener("pause", idle);
-audio.addEventListener("ended", idle);
+}
+audio.addEventListener("pause", () => active && active.idle());
+audio.addEventListener("ended", () => active && active.idle());
 </script>
 </body>
 </html>
