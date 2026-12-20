@@ -113,7 +113,7 @@ and recordings go, and whether the app minimises to the tray:
 
 1. On the phone, turn on Developer options (tap *Build number* in
    Settings → About phone seven times), then turn on *USB debugging*.
-2. Download `scrcpy_pro-0.3.2-win64.zip` and unzip it anywhere. It
+2. Download `scrcpy_pro-0.3.3-win64.zip` and unzip it anywhere. It
    needs 64-bit Windows 10 or 11 and about 190 MB of disk space. There
    is no installer; adb and the scrcpy server are included.
 3. Start `scrcpy_pro.exe`. The app is not code-signed, so Windows may
@@ -127,7 +127,7 @@ and recordings go, and whether the app minimises to the tray:
 
 Your settings and devices are kept in `%LOCALAPPDATA%\scrcpy_pro`.
 
-A Linux build (`scrcpy_pro-0.3.2-linux-x64.tar.gz`) and the source code
+A Linux build (`scrcpy_pro-0.3.3-linux-x64.tar.gz`) and the source code
 are on GitHub too. The Linux build needs
 your distribution's Qt 6 and FFmpeg, and has not been tried with a phone
 yet.
