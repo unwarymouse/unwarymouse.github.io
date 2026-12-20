@@ -17,6 +17,8 @@ under the Apache License 2.0.
 - **Every device in its own tab.** Mirror several phones at once and
   switch between them like browser tabs. Drag a tab out into its own
   window and dock it back later; the mirror keeps running.
+- **Two phones side by side.** Dual pane shows two phones in one tab, each
+  with its own buttons, so you can use both without switching tabs.
 - **Wireless without the fuss.** **Detect** finds your devices and
   reconnects the ones you used before. With *Force Wireless ADB* a phone
   plugged in by USB switches itself to Wi-Fi, so the cable is free
@@ -59,15 +61,29 @@ USB to Wi-Fi or forget it.
 
 ### Session tabs
 
-Each mirrored device gets a tab with a toolbar: Home, Back, Recents,
-Power, screen on/off, volume, rotate, screenshot, record, and the *Keys*
-toggle for keyboard capture. **Stats** adds a line with the video size,
-frame rate and bitrate:
+Each mirrored device gets a tab with a column of buttons beside the
+video: Home, Back, Recents, Power, screen on/off, volume, rotate,
+screenshot, record, and the *Keys* toggle for keyboard capture. **Stats**
+adds a line with the video size, frame rate and bitrate:
 
 ![A session tab with the Stats line showing](stats.png)
 
 F11 shows the current tab full screen. Ctrl+Alt+Esc gives the keyboard
 back to the PC when keyboard capture is on.
+
+### Two phones in one tab
+
+Press **Layout…** in the sidebar and choose *Dual pane* to see two phones
+side by side. Each phone keeps its own column of buttons on its outer
+edge, and what you type goes to the phone you clicked last:
+
+![Two phones side by side in one tab](dual-pane.png)
+
+Pick which phone goes left and which goes right, or press **Swap**. A
+phone that is not mirrored yet connects when you press **Apply**. The app
+remembers the layout and the two phones:
+
+![The Layout window with two phones picked](layout.png)
 
 ### Options for one device
 
@@ -97,7 +113,7 @@ and recordings go, and whether the app minimises to the tray:
 
 1. On the phone, turn on Developer options (tap *Build number* in
    Settings → About phone seven times), then turn on *USB debugging*.
-2. Download `scrcpy_pro-0.3.1-win64.zip` and unzip it anywhere. It
+2. Download `scrcpy_pro-0.3.2-win64.zip` and unzip it anywhere. It
    needs 64-bit Windows 10 or 11 and about 190 MB of disk space. There
    is no installer; adb and the scrcpy server are included.
 3. Start `scrcpy_pro.exe`. The app is not code-signed, so Windows may
@@ -111,8 +127,8 @@ and recordings go, and whether the app minimises to the tray:
 
 Your settings and devices are kept in `%LOCALAPPDATA%\scrcpy_pro`.
 
-A Linux build (`scrcpy_pro-0.3.1-linux-x64.tar.gz`) and the source code
-(`scrcpy_pro-0.3.1-src.zip`) are available too. The Linux build needs
+A Linux build (`scrcpy_pro-0.3.2-linux-x64.tar.gz`) and the source code
+are on GitHub too. The Linux build needs
 your distribution's Qt 6 and FFmpeg, and has not been tried with a phone
 yet.
 
