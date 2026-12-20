@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kokoro TTS for Windows (SAPI 5 edition)</title>
-<meta name="description" content="Adds a Kokoro neural voice to every Windows program that uses SAPI 5 voices, with 41 voices included.">
+<title>Kokoro voices</title>
+<meta name="description" content="Listen to custom Kokoro text-to-speech voices and download them.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kokoro TTS for Windows (SAPI 5 edition)">
-<meta property="og:description" content="Adds a Kokoro neural voice to every Windows program that uses SAPI 5 voices, with 41 voices included.">
+<meta property="og:title" content="Kokoro voices">
+<meta property="og:description" content="Listen to custom Kokoro text-to-speech voices and download them.">
 <meta property="og:url" content="https://unwarymouse.github.io/kokorovoices/">
 <meta property="og:image" content="https://unwarymouse.github.io/preview-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -15,164 +15,243 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../logo.svg">
 <link rel="stylesheet" href="../style.css">
+<style>
+  .tools { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .search { position: sticky; top: 0; z-index: 1; padding: 10px 0; background: var(--paper); }
+  input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid var(--wave);
+    border-radius: 6px;
+    background: var(--row);
+    color: inherit;
+    font: inherit;
+  }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 15rem) minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+    margin-bottom: 4px;
+    padding: 12px 16px;
+    background: var(--row);
+  }
+  li[hidden] { display: none; }
+  li.linked { outline: 3px solid var(--live); outline-offset: -3px; }
+  li h2 a { color: inherit; text-decoration: none; }
+  li h2 a:hover { text-decoration: underline; }
+  .play {
+    padding: 9px 0;
+    border: 2px solid var(--ink);
+    border-radius: 99px;
+    background: transparent;
+    color: var(--ink);
+    font: 600 1rem var(--display);
+    cursor: pointer;
+  }
+  .play:hover { background: var(--ink); color: var(--row); }
+  .playing .play { border-color: var(--live); background: var(--live); color: var(--paper); }
+  .play:disabled { border-style: dashed; border-color: var(--wave); color: var(--quiet); background: none; cursor: default; }
+  li h2 { margin: 0; font: 600 1.4rem/1.15 var(--display); }
+  .meta { margin: 2px 0 0; font-size: 0.78rem; color: var(--quiet); overflow-wrap: anywhere; }
+  .wave { display: block; width: 100%; height: 48px; cursor: pointer; }
+  .wave rect { fill: var(--wave); }
+  .wave rect.heard { fill: var(--live); }
+  .none { color: var(--quiet); font-size: 0.9rem; }
+  .get { display: inline-block; margin-top: 2px; font-size: 0.85rem; }
+  .uses { list-style: disc; padding-left: 20px; }
+  .uses li { display: list-item; padding: 0; background: none; }
+
+
+  @media (max-width: 640px) {
+    li { grid-template-columns: 90px minmax(0, 1fr); gap: 10px 14px; }
+    .wave, .none { grid-column: 1 / -1; }
+  }
+</style>
 </head>
 <body>
 <main>
   <p class="back"><a href="../">All projects</a></p>
   <header>
-    <div class="app-title">
-      <img src="logo.png" alt="" width="72" height="72">
-      <h1>Kokoro TTS for Windows (SAPI 5 edition)</h1>
+    <h1>Kokoro voices</h1>
+    <p>Custom text-to-speech voices for <a href="../kokoro-sapi5-edition/">Kokoro TTS for Windows (SAPI 5 edition)</a>. Play a sample here, then download its voice zip.</p>
+    <div class="tools">
+      <a class="download" href="https://drive.google.com/drive/folders/1lMZOnmuRX3Zf5BPJ7Bv0UHbsI09deTD1?usp=sharing">All voices on Google Drive</a>
     </div>
-    <p>Adds a voice called <strong>Kokoro TTS</strong> to every Windows program that uses SAPI 5 voices: screen readers such as NVDA, reading programs such as Balabolka, the Speech control panel and many games. The voice is spoken by Kokoro-82M, a neural text-to-speech model by hexgrad that runs on your own computer and needs no internet connection. It is free software under the GNU GPL v3.</p>
-    <a class="download" href="https://github.com/unwarymouse/kokoro-sapi5-edition">Get it on GitHub</a>
-    <p class="file-info">Version 1.1.3 &middot; 326 MB &middot; Windows 10 or 11, 64-bit</p>
   </header>
 
-  <a class="zoom" href="voice-tab.png" title="Show full size"><img class="shot" src="voice-tab.png" alt="The Voice tab of Kokoro TTS Voice Settings" width="1050" height="944"></a>
-
-  <section>
-    <h2>Highlights</h2>
-    <ul>
-      <li><strong>Works wherever Windows voices work.</strong> Programs list it as "Kokoro TTS", in both 64-bit and 32-bit programs.</li>
-      <li><strong>Runs on your PC.</strong> No account, no internet connection and no graphics card needed.</li>
-      <li><strong>41 voices included.</strong> 20 American and 8 British English voices, plus Spanish, French, Italian, Brazilian Portuguese and Hindi. Nothing more to download.</li>
-      <li><strong>Add your own.</strong> Voices made with Kokoro Voice Trainer install straight from their zip.</li>
-      <li><strong>Quick start.</strong> A long sentence starts speaking after its first few words instead of after the whole sentence is ready.</li>
-      <li><strong>Speed and volume boost.</strong> Up to 2&times; slower or faster, and up to 200&nbsp;% volume with a limiter that keeps loud passages from distorting.</li>
-      <li><strong>Speech text rules</strong> that change what is said, never what a program shows:
-        <ul>
-          <li>Your own replacements ("NVDA" &rarr; "N V D A").</li>
-          <li>Swear words spoken as "bleep".</li>
-          <li>Web links shortened to "link to github dot com".</li>
-          <li>Acronyms, shorthand and units read the way a field says them: Common, Computers, Medical, Engineering, Financial or Military.</li>
-          <li>Phone numbers read digit by digit, and year ranges such as "1914-1918" read as two years.</li>
-          <li>Roman numerals read as numbers ("World War II" &rarr; "World War two", "Henry VIII" &rarr; "Henry the eighth").</li>
-          <li>Long runs of symbols, repeated letters and keyboard mash cut short or skipped.</li>
-        </ul>
-      </li>
-      <li><strong>Dark and light.</strong> The settings window follows the Windows app mode and High Contrast themes.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>A quick tour</h2>
-    <h3>Voice tab</h3>
-    <p>Choose which of the Kokoro voices speaks, then set its speed, volume boost and the pause between sentences. <strong>Test voice</strong> plays the selected voice before you make it the active one. The Quality column shows the grade hexgrad gives each voice; A is best. The screenshot at the top of this page shows this tab in dark mode, and this is the light one:</p>
-    <a class="zoom" href="voice-tab-light.png" title="Show full size"><img class="shot" src="voice-tab-light.png" alt="The Voice tab in light mode" width="1050" height="944" loading="lazy"></a>
-    <h3>Speech text tab</h3>
-    <p>The rules that change what the voice says. <strong>Speak</strong> below the tabs lets you hear the result straight away:</p>
-    <a class="zoom" href="speech-text-tab.png" title="Show full size"><img class="shot" src="speech-text-tab.png" alt="The Speech text tab" width="1050" height="944" loading="lazy"></a>
-    <p>In light mode:</p>
-    <a class="zoom" href="speech-text-tab-light.png" title="Show full size"><img class="shot" src="speech-text-tab-light.png" alt="The Speech text tab in light mode" width="1050" height="944" loading="lazy"></a>
-    <h3>In other programs</h3>
-    <p>Programs see one voice, <strong>Kokoro TTS</strong>. Choose it in the program's voice list; in NVDA, pick "Microsoft Speech API version 5" as the synthesizer first. In the Windows Speech control panel, the <strong>Settings...</strong> button opens Kokoro TTS Voice Settings.</p>
-  </section>
-
-  <section>
-    <h2>The voices</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Language</th><th>Female</th><th>Male</th></tr></thead>
-        <tbody>
-          <tr><td>English (United States), 20</td><td>Heart, Bella, Nicole, Aoede, Kore, Sarah, Alloy, Nova, Sky, Jessica, River</td><td>Fenrir, Michael, Puck, Echo, Eric, Liam, Onyx, Santa, Adam</td></tr>
-          <tr><td>English (United Kingdom), 8</td><td>Emma, Isabella, Alice, Lily</td><td>Fable, George, Lewis, Daniel</td></tr>
-          <tr><td>Spanish (Spain), 3</td><td>Dora</td><td>Alex, Santa</td></tr>
-          <tr><td>French (France), 1</td><td>Siwis</td><td></td></tr>
-          <tr><td>Italian, 2</td><td>Sara</td><td>Nicola</td></tr>
-          <tr><td>Portuguese (Brazil), 3</td><td>Dora</td><td>Alex, Santa</td></tr>
-          <tr><td>Hindi, 4</td><td>Alpha, Beta</td><td>Omega, Psi</td></tr>
-        </tbody>
-      </table>
+  <div>
+    <div class="search">
+        <input id="filter" type="search" placeholder="Find a voice" aria-label="Find a voice">
     </div>
-    <p>The English voices are the strongest. Heart (American English, grade A) is the one Kokoro TTS starts with.</p>
-  </section>
+    <ul id="voices"></ul>
+    <p id="empty" hidden>No voice matches that. Clear the search to see them all.</p>
+  </div>
+  <noscript><p>The sample players need JavaScript. The voices are still available from the Google Drive folder linked above.</p></noscript>
 
   <section>
-    <h2>Benchmark: Kokoro or Piper?</h2>
-    <p>Kokoro TTS has a lighter sister, <a href="../pipertts-sapi5-edition/">Piper TTS for Windows (SAPI 5 edition)</a>. This compares what they cost to run, not how good they sound. Dagoth Ur is the same speaker trained for each engine from the same recordings; Heart is one of Kokoro's own voices.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th></th><th>Piper medium (Dagoth Ur)</th><th>Piper high (Dagoth Ur)</th><th>Kokoro (Dagoth Ur)</th><th>Kokoro (Heart)</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Wait before a short sentence starts</th><td>37 ms</td><td>174 ms</td><td>308 ms</td><td>209 ms</td></tr>
-          <tr><th scope="row">CPU while speaking, share of one core</th><td>4.5 %</td><td>31 %</td><td>38 %</td><td>38 %</td></tr>
-          <tr><th scope="row">Memory, voice loaded</th><td>180 MB</td><td>182 MB</td><td>444 MB</td><td>428 MB</td></tr>
-          <tr><th scope="row">Highest memory during the test</th><td>333 MB</td><td>398 MB</td><td>963 MB (two models loaded)</td><td>658 MB</td></tr>
-          <tr><th scope="row">Speed, times faster than it plays</th><td>54&times;</td><td>11&times;</td><td>7&times;</td><td>7&times;</td></tr>
-          <tr><th scope="row">Model file on disk</th><td>64 MB</td><td>114 MB</td><td>326 MB</td><td>326 MB</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul>
-      <li><strong>Piper medium is by far the lightest.</strong> Choose it for a slower PC, or when the quickest response matters most.</li>
-      <li><strong>Kokoro and Piper high are much closer.</strong> Kokoro uses about 20 to 25&nbsp;% more CPU time and about 2.4 times the memory.</li>
-      <li><strong>None of them uses measurable CPU while silent.</strong></li>
-    </ul>
-
-    <h3>Wait before speech starts</h3>
-    <p>Milliseconds from the request to the first audio, with Quick start off (median of 20 requests):</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Text</th><th>Piper medium</th><th>Piper high</th><th>Kokoro (Dagoth Ur)</th><th>Kokoro (Heart)</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">One word</th><td>22</td><td>104</td><td>210</td><td>167</td></tr>
-          <tr><th scope="row">4 words</th><td>37</td><td>174</td><td>308</td><td>209</td></tr>
-          <tr><th scope="row">11 words</th><td>85</td><td>407</td><td>549</td><td>477</td></tr>
-          <tr><th scope="row">31 words</th><td>206</td><td>1010</td><td>1093</td><td>1200</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>What Quick start does</h3>
-    <p>Quick start speaks the first part of a long sentence while the rest is still being made. Milliseconds to the first audio (median of 10 requests):</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>First sentence</th><th>Quick start</th><th>Kokoro (Dagoth Ur)</th><th>Kokoro (Heart)</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" rowspan="3">11 words, no comma</th><td>Off</td><td>532</td><td>464</td></tr>
-          <tr><td>Balanced (default)</td><td>280</td><td>209</td></tr>
-          <tr><td>Fastest</td><td>282</td><td>209</td></tr>
-          <tr><th scope="row" rowspan="3">26 words, no comma</th><td>Off</td><td>875</td><td>975</td></tr>
-          <tr><td>Balanced (default)</td><td>360</td><td>242</td></tr>
-          <tr><td>Fastest</td><td>264</td><td>194</td></tr>
-          <tr><th scope="row" rowspan="3">31 words, with commas</th><td>Off</td><td>1067</td><td>1164</td></tr>
-          <tr><td>Balanced (default)</td><td>291</td><td>205</td></tr>
-          <tr><td>Fastest</td><td>292</td><td>206</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>With its own quick start on, Piper medium started the 31-word sentence in 91&nbsp;ms and Piper high in 428&nbsp;ms. Piper cuts only at commas and similar marks, so without one it waits for the whole sentence: 165&nbsp;ms and 762&nbsp;ms for the 26-word sentence.</p>
-    <p>The trade-off: where a sentence is cut you may hear a small break or a change of tone. Very short sentences are never cut, and Quick start can be switched off.</p>
-
-    <h3>How it was measured</h3>
-    <p>On 19 December 2026, on an AMD Ryzen 9 9950X3D (16 cores) with 64&nbsp;GB of memory and Windows 10 Pro, using the processor only with 4 threads. Versions: Kokoro TTS 1.1.3 and Piper TTS 1.7.2. The time a screen reader, Windows speech and the sound device add is not included. A slower computer will show longer times.</p>
-  </section>
-
-  <section>
-    <h2>Getting started</h2>
-    <ol>
-      <li>Download <code>KokoroTTS-Setup-1.1.3.exe</code> (326&nbsp;MB) and run it. It needs 64-bit Windows 10 or 11 and about 1&nbsp;GB of free disk space while installing; about 393&nbsp;MB stays in use.</li>
-      <li>The installer is not code-signed, so Windows may show "Windows protected your PC". Click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
-      <li>On the last page, leave <strong>Open Kokoro TTS Voice Settings</strong> ticked and click Finish. Press <strong>Speak</strong> to hear the voice.</li>
-      <li>Choose <strong>Kokoro TTS</strong> in your screen reader or reading program.</li>
-      <li>For another voice, select it on the Voice tab, press <strong>Use selected voice</strong>, then OK.</li>
-    </ol>
-  </section>
-
-  <section>
-    <h2>Good to know</h2>
-    <ul>
-      <li>Kokoro cannot change pitch, so a program's pitch setting has no effect.</li>
-      <li>Japanese and Chinese, which Kokoro also speaks, are not included.</li>
-      <li>The chosen voice applies to every program at once.</li>
+    <h2>Using a voice</h2>
+    <p>Download the voice's zip, open Kokoro TTS Voice Settings, press <strong>Add voice...</strong> on the Voice tab and choose the zip. Then select the voice in the list, press <strong>Use selected voice</strong> and OK. There is no need to unzip it.</p>
+    <p>These voices work with:</p>
+    <ul class="uses">
+      <li><a href="../kokoro-sapi5-edition/">Kokoro TTS for Windows (SAPI 5 edition)</a>: add a voice from its zip, then use it in screen readers, reading programs and games.</li>
     </ul>
   </section>
 
   <footer>
-    <p>Kokoro-82M and the misaki pronunciation lexicons are by hexgrad (Apache License 2.0). Pronunciation of the other languages comes from eSpeak NG (GPL v3), and the model runs on Microsoft's ONNX Runtime (MIT licence).</p>
+    Unofficial, AI-generated voices made by a fan. They are not made, approved or endorsed by any person, performer, studio or publisher they resemble. Don't use them to impersonate anyone or to mislead.
   </footer>
 </main>
-<script src="../zoom.js"></script>
+
+<script src="peaks.js"></script>
+<script src="voices.js"></script>
+<script>
+const list = document.getElementById("voices");
+const audio = new Audio();
+let current = null; // row whose sample is loaded
+
+function el(tag, props = {}) {
+  return Object.assign(document.createElement(tag), props);
+}
+
+function waveform(levels) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "wave");
+  svg.setAttribute("viewBox", `0 0 ${levels.length * 5} 100`);
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.setAttribute("aria-hidden", "true");
+  levels.forEach((level, i) => {
+    const bar = document.createElementNS(ns, "rect");
+    const height = Math.max(4, level);
+    for (const [k, v] of Object.entries({ x: i * 5, y: (100 - height) / 2, width: 3, height })) {
+      bar.setAttribute(k, v);
+    }
+    svg.append(bar);
+  });
+  return svg;
+}
+
+function paint(row, fraction) {
+  const bars = row.querySelectorAll("rect");
+  bars.forEach((bar, i) => bar.classList.toggle("heard", i < fraction * bars.length));
+}
+
+function setPlaying(row, playing) {
+  row.classList.toggle("playing", playing);
+  const button = row.querySelector(".play");
+  button.textContent = playing ? "Pause" : "Play";
+  button.setAttribute("aria-label", `${button.textContent} ${row.dataset.name}`);
+}
+
+function load(row) {
+  if (current === row) return;
+  if (current) {
+    setPlaying(current, false);
+    paint(current, 0);
+  }
+  current = row;
+  audio.src = row.dataset.src;
+}
+
+function fail(row) {
+  setPlaying(row, false);
+  row.querySelector(".meta").textContent = "This sample didn't load. Reload the page and try again.";
+}
+
+function play(row) {
+  load(row);
+  // AbortError only means another sample or a pause interrupted this one.
+  audio.play().catch(err => { if (err.name !== "AbortError") fail(row); });
+}
+
+for (const [id, name, model, file, zip] of VOICES) {
+  const row = el("li");
+  row.id = id; // shortcut: /kokorovoices/#id
+  row.dataset.name = name;
+  row.dataset.search = `${name} ${model}`.toLowerCase();
+
+  const button = el("button", { type: "button", className: "play", textContent: file ? "Play" : "No sample" });
+  button.disabled = !file;
+  button.setAttribute("aria-label", file ? `Play ${name}` : `No sample for ${name} yet`);
+
+  const title = el("div");
+  const heading = el("h2");
+  heading.append(el("a", { href: `#${id}`, textContent: name }));
+  title.append(
+    heading,
+    el("p", { className: "meta", textContent: model })
+  );
+  if (zip) {
+    const get = el("a", { className: "get", href: `https://drive.google.com/uc?export=download&id=${zip}`, textContent: "Download zip" });
+    get.setAttribute("aria-label", `Download zip for ${name}`);
+    title.append(get);
+  }
+  row.append(button, title);
+
+  if (file) {
+    row.dataset.src = `preview/${file}`;
+    const svg = waveform((window.PEAKS || {})[file] || Array(72).fill(30));
+    row.append(svg);
+    button.addEventListener("click", () => {
+      if (current === row && !audio.paused) audio.pause();
+      else play(row);
+    });
+    svg.addEventListener("click", event => {
+      const box = svg.getBoundingClientRect();
+      const fraction = (event.clientX - box.left) / box.width;
+      play(row);
+      const seek = () => { audio.currentTime = fraction * audio.duration; };
+      if (audio.readyState) seek();
+      else audio.addEventListener("loadedmetadata", () => { if (current === row) seek(); }, { once: true });
+    });
+  } else {
+    row.append(el("span", { className: "none", textContent: "Preview coming later" }));
+  }
+  list.append(row);
+}
+
+function tick() {
+  if (audio.paused || !current) return;
+  paint(current, audio.currentTime / audio.duration || 0);
+  requestAnimationFrame(tick);
+}
+
+// Media events arrive late; ignore ones left over from a previously loaded sample.
+audio.addEventListener("play", () => { setPlaying(current, true); tick(); });
+audio.addEventListener("pause", () => { if (audio.paused) setPlaying(current, false); });
+audio.addEventListener("ended", () => { setPlaying(current, false); paint(current, 0); });
+
+// Rows are built by script, so jump to the voice named in the address here.
+function showLinked() {
+  const id = location.hash.slice(1).toLowerCase();
+  let target = null;
+  for (const row of list.children) {
+    row.classList.toggle("linked", row.id === id);
+    if (row.id === id) target = row;
+  }
+  if (!target) return;
+  if (target.hidden) {
+    const filter = document.getElementById("filter");
+    filter.value = "";
+    filter.dispatchEvent(new Event("input"));
+  }
+  target.scrollIntoView({ block: "center" });
+}
+addEventListener("hashchange", showLinked);
+addEventListener("load", showLinked);
+
+document.getElementById("filter").addEventListener("input", event => {
+  const query = event.target.value.trim().toLowerCase();
+  let shown = 0;
+  for (const row of list.children) {
+    row.hidden = !row.dataset.search.includes(query);
+    if (!row.hidden) shown++;
+  }
+  document.getElementById("empty").hidden = shown > 0;
+});
+</script>
 </body>
 </html>
