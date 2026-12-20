@@ -41,7 +41,23 @@ h2, h3 { font-family: var(--display); line-height: 1.15; }
 header p { margin: 0 0 24px; max-width: 56ch; color: var(--quiet); }
 a { color: var(--live); }
 :focus-visible { outline: 3px solid var(--live); outline-offset: 2px; }
-.back { margin: -32px 0 24px; font-size: 0.9rem; }
+.back { display: block; margin: -32px 0 24px; }
+.back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 10px;
+  border: 2px solid var(--wave);
+  border-radius: 99px;
+  background: var(--row);
+  color: var(--ink);
+  font: 600 0.9rem var(--display);
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s;
+}
+.back a::before { content: "\2190"; transition: transform 0.15s; }
+.back a:hover, .back a:focus-visible { border-color: var(--live); color: var(--live); }
+.back a:hover::before, .back a:focus-visible::before { transform: translateX(-3px); }
 
 .download {
   display: inline-block;
