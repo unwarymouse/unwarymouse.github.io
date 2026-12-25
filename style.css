@@ -105,6 +105,8 @@ header .file-info { margin: 8px 0 24px; font-size: 0.85rem; }
 .shots figcaption { margin-top: 8px; font-size: 0.92rem; color: var(--quiet); }
 
 .zoom { display: block; width: fit-content; max-width: 100%; cursor: zoom-in; }
+/* Pages with many screenshots: half the text width, the same as one column of .shots */
+.small-shots .zoom { max-width: min(100%, 430px); }
 .viewer { max-width: 96vw; max-height: 94vh; padding: 0; border: 1px solid var(--wave); border-radius: 10px; background: var(--paper); overflow: auto; cursor: zoom-out; }
 .viewer::backdrop { background: rgb(0 0 0 / 0.8); }
 .viewer img { display: block; max-width: none; }

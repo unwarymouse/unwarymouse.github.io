@@ -48,8 +48,7 @@ the port adds is optional.
 - **Skins and sounds.** 44 skins for Link and several sets of music and
   sounds.
 - **Hard mode.** More and stronger enemies, guards in front of palace
-  items, bosses that heal and call helpers, and one life. New in this
-  port.
+  items, and one life. New in this port.
 - **Your own adventures.** Each one has its own folder in `mods`, with
   its own rooms, pictures, sounds and saves. New in this port.
 - **A built-in editor** for rooms, enemies, doors and the numbers of the
@@ -96,56 +95,6 @@ Palaces and caves hold more enemies than usual, and some have learned
 something new, such as a Stalfos that shoots.
 
 ![Link between two Iron Knuckles in the fifth palace, with a third on the way](hard-knights.png)
-
-![A cave full of bats](hard-cave.png)
-
-![Link jumps between three Wizards in the sixth palace](hard-palace.png)
-
-In palaces 1 to 5 a boss guards the item. The way to it stays shut until
-you win.
-
-![Gooma swings his flail in front of the locked door to the first palace's item](hard-guard.png)
-
-### Hard mode boss fights
-
-Bosses heal while they fight and call helpers from their palace, some at
-the start and some at half health.
-
-**Horsehead** calls Wosus, then Bots from the ceiling:
-
-![Link fights Horsehead while a Wosu attacks from behind and two Bots fall](hard-horsehead.png)
-
-**Helmethead** brings Bots and a Stalfos, and his own heads still fly
-around:
-
-![Helmethead with a flying head, a falling Stalfos and three Bots](hard-helmethead.png)
-
-**Rebonack** has Myus on the floor and Maus in the air:
-
-![Rebonack and his horse with two Myus and two flying Maus](hard-rebonack.png)
-
-**Carock** gets help from Fiery Moas, then from two Wizards:
-
-![Carock and two Wizards cast at Link, who jumps over fire on the floor](hard-carock.png)
-
-**Gooma** fights next to Anerus and Myus:
-
-![Link jumps at Gooma between Anerus and Myus](hard-gooma.png)
-
-**Barba** calls a single Wizard. One push, and Link is in the lava:
-
-![Barba breathes fire at Link while a Wizard casts from the far platform](hard-barba.png)
-
-**Thunderbird** calls a giant Bot that bursts into small ones:
-
-![Thunderbird above Link, with a giant Bot beside the altar](hard-thunderbird.png)
-
-**Shadow Link** fights in several phases. He calls helpers, and earlier
-bosses stand in for him:
-
-![Shadow Link and a Fokka attack from both sides](hard-shadow-link.png)
-
-![Barba rises in Shadow Link's room and breathes fire](hard-shadow-barba.png)
 
 ### The editor
 
